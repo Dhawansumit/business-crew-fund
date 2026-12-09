@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "business-crew-fund",
+  "description": "Eight Claude skills plus the shared biz toolkit for raising ",
+  "owner": {
+    "name": "Business Crew",
+    "url": "https://github.com/Dhawansumit"
+  },
+  "plugins": [
+    {
+      "name": "business-crew-fund",
+      "description": "Eight Claude skills plus the shared biz toolkit for raising money: whether to raise at all, market size and a 36-month model, a pitch deck, a ranked investor list from public sources, intro and outreach drafts with an investor board, pitch practice, term sheet maths and a data room, and monthly investor updates. Not legal or financial advice.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/business-crew-fund"
+    }
+  ]
+}
