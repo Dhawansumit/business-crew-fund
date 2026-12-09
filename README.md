@@ -1,140 +1,109 @@
-<p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Business Crew Fund">
+<img src="assets/report.svg" width="100%" alt="Business Crew Fund: raise money only when the numbers say so">
+
+<p>
+<img src="https://img.shields.io/badge/free-MIT-7c3aed?style=flat-square" alt="MIT">
+<img src="https://img.shields.io/badge/any-currency-6f675c?style=flat-square" alt="Any currency">
+<img src="https://img.shields.io/badge/API%20keys-none-6f675c?style=flat-square" alt="No API keys">
+<img src="https://github.com/Dhawansumit/business-crew-fund/actions/workflows/tests.yml/badge.svg" alt="tests">
 </p>
 
-<p align="center">
-  <a href="#-get-started"><img src="https://img.shields.io/badge/Install-in%2060%20seconds-7c3aed?style=for-the-badge" alt="Install"></a>
-  <a href="#-see-it-work"><img src="https://img.shields.io/badge/See%20it-work-1f2330?style=for-the-badge" alt="See it work"></a>
-  <a href="#-meet-your-crew"><img src="https://img.shields.io/badge/Meet%20the-crew-1f2330?style=for-the-badge" alt="Meet the crew"></a>
-</p>
+## The short version
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-7c3aed" alt="MIT">
-  <img src="https://img.shields.io/badge/Claude-skills-0f9d8a" alt="Claude skills">
-  <img src="https://img.shields.io/badge/API%20keys-none-2f6fe4" alt="No API keys">
-  <img src="https://img.shields.io/badge/currency-any-6d4aff" alt="Any currency">
-  <img src="https://img.shields.io/badge/tests-Windows%20%7C%20Mac%20%7C%20Linux-22c55e" alt="Tested">
-</p>
+Eight Claude skills for raising money, starting with the question most founders skip: should you raise at all? If yes, they size the market, build a 36-month model, write a deck whose numbers check out, find investors who fit, draft intros and outreach you send yourself, rehearse the hard questions, explain the terms with the dilution maths, prepare the data room and write the monthly updates.
 
-<p align="center"><b>8 Claude skills for raising money, only when it makes sense: should you raise at all, market size and a 36-month model, a pitch deck that checks its own numbers, the right investors from public sources, intros and outreach, pitch practice, term sheets and the data room, and monthly investor updates.</b></p>
+## How a raise goes
 
-<br>
+<img src="assets/journey.svg" width="100%" alt="First decide whether to raise, then model and deck, who fits, reach out, practise, terms and data room, monthly updates">
 
-## ✨ See it work
+| When | You ask Claude | Skill | You walk away with |
+|---|---|---|---|
+| First | *"Should I raise money now?"* | `/biz-raise` | go, not yet or no, the amount and the reason |
+| Then | *"Build my model"* | `/biz-model` | market size and 36 months: runway, break-even, unit economics |
+| Then | *"Make the deck"* | `/biz-deck` | 10 to 12 slides, every number traced |
+| Then | *"Which investors fit us?"* | `/biz-investors` | a ranked list with reasons and sources |
+| Then | *"Ask for an intro"* | `/biz-intro` | a forwardable blurb and personal outreach drafts |
+| Before calls | *"Grill me"* | `/biz-pitchprep` | hard questions, graded answers, a call plan |
+| On a yes | *"Explain this term sheet"* | `/biz-close` | dilution maths, lawyer questions, a data room |
+| Monthly | *"Write the investor update"* | `/biz-updates` | growth, runway, asks |
 
-<p align="center"><img src="assets/demo.svg" width="100%" alt="Business Crew Fund at work"></p>
+## Numbers, not hype
 
-## 🚀 Get started
+A real 36-month model and a real SAFE calculation:
 
-<p align="center"><img src="assets/steps.svg" width="100%" alt="Install, set up once, ask, get results"></p>
+```
+$ biz.py model model.json
+
+  HEADLINES
+  revenue by year   Y1 ₹59,14,543   Y2 ₹2,17,35,329   Y3 ₹5,97,82,272
+  break-even        month 10
+  peak monthly burn ₹2,24,900
+  lifetime value    ₹1,59,968 per customer  (13.3x the cost to win one)
+```
+
+```
+$ biz.py terms safe --investment 25l --cap 5cr --discount 20 --round-pre 12cr --round-investment 3cr
+
+SAFE (post-money cap)  (simplified estimate, not legal advice)
+  at the cap              owns 5.00%
+  at the discount         owns 2.60%
+  after the priced round  owns 4.00%  (new money dilutes everyone by 20.00%)
+```
+
+`biz.py terms scan` flags the clauses to ask a lawyer about (preferences above 1x, full ratchets, long no-shops,
+exploding deadlines), and `biz.py dataroom check` lists what is missing and what must never be in a data room.
+
+## What's inside
+
+| Skill | What it does |
+|---|---|
+| `/biz-raise` | Should you raise at all? Revenue, grants, loans, angels or funds, with a go, not yet or no and the right amount. |
+| `/biz-model` | Market size with a source on every number, then a 36-month model: runway, break-even, unit economics, use of funds. |
+| `/biz-deck` | A 10 to 12 slide pitch deck in your colours, with every number traced to your plan. Saves to PDF. |
+| `/biz-investors` | Investors who fit your stage, sector, cheque size and country, ranked with reasons and a source link. |
+| `/biz-intro` | Warm intro requests and short, personal outreach you send yourself, on an investor board with follow-ups. |
+| `/biz-pitchprep` | Practise the hard questions with your own numbers, get graded answers and a plan for the call. |
+| `/biz-close` | SAFEs, notes and priced rounds in plain English with the dilution maths, a term sheet scan, and your data room. |
+| `/biz-updates` | A monthly investor update with growth and runway, plus a short version for investors who said not now. |
+
+## Install
+
+In Claude Code:
 
 ```
 /plugin marketplace add Dhawansumit/business-crew-fund
-```
-
-```
 /plugin install business-crew-fund@business-crew-fund
 ```
 
-Then type **`/biz`** once: what you sell, to whom, your price, currency and country. Then just ask:
+Then type `/biz` once and answer a few questions about what you sell. Every Business Crew skill reads that profile.
 
-> *"should I raise money now, or keep growing from revenue?"*
->
-> *"build my financial model and tell me my runway"*
->
-> *"turn my plan into a 10-slide pitch deck"*
->
-> *"explain this term sheet and what I would own after the round"*
+## The rules it follows
 
-## 🧑‍🤝‍🧑 Meet your crew
+1. Drafts only. You send every email, proposal and contract from your own account.
+2. No payments created for you. It writes prices and terms; you invoice.
+3. Honest numbers. No invented customers, results or market figures; estimates show their working.
+4. Simulations are labelled. A simulated buyer panel is a rehearsal, never proof.
+5. Cold email follows anti-spam basics: public business information, your real name and address, an easy opt-out.
+6. Raising money stays private and one to one. Contracts and term sheets are drafts, not legal advice.
 
-<p align="center"><img src="assets/crew.svg" width="100%" alt="The skills, grouped by job"></p>
+## Questions
 
-<details>
-<summary><b>What every skill does</b></summary>
+**Will it tell me to raise?** Only if the numbers support it. Not yet and no are common, honest answers.
 
-| | Skill | What it does |
-|---|---|---|
-| **Decide** | `/biz-raise` | Should you raise at all? Revenue, grants, loans, angels or funds, with a go, not yet or no and the right amount. |
-| **Prove** | `/biz-model` | Market size with a source on every number, then a 36-month model: runway, break-even, unit economics, use of funds. |
-| | `/biz-deck` | A 10 to 12 slide pitch deck in your colours, with every number traced to your plan. Saves to PDF. |
-| **Reach** | `/biz-investors` | Investors who fit your stage, sector, cheque size and country, ranked with reasons and a source link. |
-| | `/biz-intro` | Warm intro requests and short, personal outreach you send yourself, on an investor board with follow-ups. |
-| | `/biz-pitchprep` | Practise the hard questions with your own numbers, get graded answers and a plan for the call. |
-| **Close** | `/biz-close` | SAFEs, notes and priced rounds in plain English with the dilution maths, a term sheet scan, and your data room. |
-| **After** | `/biz-updates` | A monthly investor update with growth and runway, plus a short version for investors who said not now. |
-| **Home** | `/biz` | Your profile, today's sales to-do list, and which skill to use next. |
+**Is the term sheet help legal advice?** No. It explains and does the maths, then lists questions for your lawyer.
 
-</details>
+**Does it email investors?** No. Outreach is private and one to one, and you send it yourself.
 
-## 💡 Why founders pick it
+## Part of Business Crew
 
-<table>
-<tr><td width="33%" valign="top"><h3>🧭 Raise only if it makes sense</h3>It starts by asking whether you should raise at all.</td><td width="33%" valign="top"><h3>📈 A model investors trust</h3>Runway, break-even and unit economics from your own numbers.</td><td width="33%" valign="top"><h3>🖼️ A deck that checks itself</h3>Word count, use of funds and every number traced to your plan.</td></tr>
-<tr><td width="33%" valign="top"><h3>🎯 The right investors</h3>Ranked by fit with a source for every fact, for your country.</td><td width="33%" valign="top"><h3>⚖️ Terms in plain English</h3>Dilution maths and the clauses to ask a lawyer about.</td><td width="33%" valign="top"><h3>🔒 Private by design</h3>One-to-one outreach you send yourself. Nothing uploaded.</td></tr>
-</table>
-
-## 🛡️ Safe by design
-
-- **Drafts only.** Nothing is emailed, posted or sent without you. You send from your own account.
-- **No payments created for you.** The crew writes prices and terms; you create invoices or payment links yourself.
-- **Contracts are drafts**, stamped "not legal advice"; have a qualified lawyer review before signing.
-- **Cold emails follow anti-spam basics:** public business information only, your real name and address, an easy opt-out, no tricks. Every cold email passes a check before you see it. Local rules differ, so check yours.
-- **Raising money stays private.** Investor outreach is one to one, never a public offer of shares; rules differ by country, so talk to a lawyer before you take money. Term sheet help is maths and plain English, not legal advice.
-- **Simulations are labelled.** Simulated buyers and review panels are rehearsals, never proof. Only real buyers paying real money count.
-- **Honest numbers.** No invented customers, results or market figures. Estimates show their working.
-
-## 🤝 Better together
-
-Pair it with **[Business Crew Validate](https://github.com/Dhawansumit/business-crew-validate)** or **[Business Crew Sell](https://github.com/Dhawansumit/business-crew-sell)**, or install everything from the
-**[Business Crew hub](https://github.com/Dhawansumit/business-crew)**: one profile, shared by every skill.
-
-## 🖥️ Where it works
-
-| Where | Works? |
+| Pack | For |
 |---|---|
-| **Claude Code** in the terminal, the Claude desktop app (Code tab), VS Code or JetBrains, on **Windows, Mac or Linux** | ✅ Everything, including your profile and sales board |
-| **Claude Code on the web** (claude.ai/code) | ⚠️ Add the plugin from your claude.ai plugin settings; your profile and board are not kept on your computer |
-| **Claude chat** in the browser or desktop app (upload skills as a ZIP) | ⚠️ Advice and drafts work; your profile and board are not remembered between chats |
-| **Phone apps** | ❌ Not supported for setup |
+| [Hub](https://github.com/Dhawansumit/business-crew) | your profile, the guided path, the weekly review |
+| [Validate](https://github.com/Dhawansumit/business-crew-validate) | test the idea before you spend |
+| [Sell](https://github.com/Dhawansumit/business-crew-sell) | find, follow up, close |
+| **Fund** | raise when the numbers say so |
 
-## ❓ FAQ
+All four share one profile, one sales board and one toolkit (`skills/biz/bin/biz.py`, plain Python, nothing to install).
 
-<details>
-<summary><b>Does it send emails or charge customers?</b></summary>
+---
 
-No. It drafts emails, proposals and contracts and keeps your sales board. You send, invoice and sign yourself.
-</details>
-
-<details>
-<summary><b>Does it work outside the US? In my currency?</b></summary>
-
-Yes. Set your country and currency once (any currency; rupees are shown as 12,00,000). Drafts follow your language.
-</details>
-
-<details>
-<summary><b>Do I need a CRM or any accounts?</b></summary>
-
-No. The sales board is a simple file on your computer. No logins, no API keys.
-</details>
-
-<details>
-<summary><b>Is the market research real?</b></summary>
-
-Facts come from public sources and are cited. Anything estimated is labelled with the working shown. Simulated
-buyers are a rehearsal to sharpen the pitch, not evidence that people will pay.
-</details>
-
-## 🛠️ Under the hood
-
-The skills call `biz.py`, one toolkit on plain Python (no installs): numbers, pricing, the sales board, follow-ups,
-forecast, email and offer checks, PDFs and demo pages. `python3 skills/biz/bin/biz.py -h` lists it all, and
-`python3 -m unittest discover tests` runs the tests.
-
-## 📺 Tutorials
-
-Video walkthroughs are coming soon and will be linked here.
-
-<br>
-
-<p align="center"><sub>Business Crew gives drafts and analysis, not legal, tax or financial advice. MIT licensed. See <a href="LICENSE">LICENSE</a>.</sub></p>
+MIT licence, see [LICENSE](LICENSE) · Drafts and analysis, not legal, tax or financial advice.
