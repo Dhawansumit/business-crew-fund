@@ -67,7 +67,16 @@ exploding deadlines), and `biz.py dataroom check` lists what is missing and what
 
 ## Install
 
-In Claude Code:
+**In the Claude desktop app**
+
+1. Copy this page's address: `https://github.com/Dhawansumit/business-crew-fund`
+2. In Claude, open **Plugins**, then **Add**, then **Add marketplace**
+3. Paste the address and click **Sync**
+4. Click **Install** next to *Business crew fund*.
+
+Typing `/plugin` into a normal chat does not work: use the Plugins screen, or Claude Code below.
+
+**In Claude Code** (the terminal, or the Code tab in the desktop app)
 
 ```
 /plugin marketplace add Dhawansumit/business-crew-fund
